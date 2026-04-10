@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortest Path Finder - Dijkstra's Algorithm</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Shortest Path Finder</h1>
+            <p>Find the shortest route between locations using Dijkstra's Algorithm</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>Search Route</h2>
+                
+                <div class="form-group">
+                    <label for="from-location">From Location:</label>
+                    <select id="from-location">
+                        <option value="">Select starting location...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="to-location">To Location:</label>
+                    <select id="to-location">
+                        <option value="">Select destination...</option>
+                    </select>
+                </div>
+
+                <button id="find-path-btn" class="btn btn-primary">Find Shortest Path</button>
+                <button id="reset-btn" class="btn btn-secondary">Clear</button>
+
+                <div class="view-toggle">
+                    <button id="map-view-btn" class="btn btn-toggle active" type="button">Map View</button>
+                    <button id="graph-view-btn" class="btn btn-toggle" type="button">Graph View</button>
+                </div>
+
+                <!-- Results Display -->
+                <div id="results" class="results-section" style="display: none;">
+                    <h3>Route Information</h3>
+                    <div class="result-item">
+                        <span class="label">Total Distance:</span>
+                        <span id="result-distance" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Path Stops:</span>
+                        <span id="result-stops" class="value">-</span>
+                    </div>
+                    <div class="route-list">
+                        <h4>Route Details:</h4>
+                        <ol id="route-steps"></ol>
+                    </div>
+
+                    <div class="route-list">
+                        <h4>Waypoint Breakdown:</h4>
+                        <div id="waypoint-details" class="waypoint-details"></div>
+                    </div>
+                </div>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+
+                <!-- Loading indicator -->
+                <div id="loading" class="loading" style="display: none;">
+                    <p>Finding shortest path...</p>
+                </div>
+            </div>
+
+            <!-- Visualizations -->
+            <div class="visualization-panel">
+                <div id="map" class="map visualization-view active"></div>
+                <div id="graph-view" class="graph-view visualization-view" style="display: none;">
+                    <svg id="graph-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- App JavaScript -->
+    <script src="static/app.js"></script>
+</body>
+</html>
